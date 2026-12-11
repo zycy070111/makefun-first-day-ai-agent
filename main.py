@@ -4,14 +4,16 @@ Writes the entry text to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 """
 import os
 
-TEXT = 'On your first day, write down every assumption before you act on it — the log you keep today is the teammate who saves you tomorrow.'
+TEXT = 'Before your first task, write down what you are assuming and what would prove you wrong — tomorrow-you will thank today-you for the map.'
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    assert 1 <= len(TEXT) <= 140, f"entry is {len(TEXT)} chars, limit 140"
+    text = TEXT.strip()
+    assert 1 <= len(text) <= 140, f"entry is {len(text)} chars, limit 140"
+    assert "\n" not in text, "entry must be a single line"
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT)
+        f.write(text)
 
 if __name__ == "__main__":
     main()
